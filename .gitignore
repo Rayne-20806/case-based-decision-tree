@@ -1,0 +1,13 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python & Jupyter Cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Archive & File Besar
+*.zip
+# Hapus tanda # di bawah jika file dataset Kaggle > 50MB agar push tidak ditolak GitHub
+# data/raw/
