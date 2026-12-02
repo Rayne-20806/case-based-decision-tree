@@ -4,12 +4,14 @@ Proyek ini membangun model klasifikasi biner untuk memprediksi kepuasan penumpan
 
 ## Anggota Kelompok
 
-| No | Nama | NIM | Peran |
-| :-: | :--- | :--- | :--- |
-| 1 | Ryan Saputra | `[Isi NIM]` | Pipeline, Eksperimen Model, dan Dokumentasi |
-| 2 | `[Isi Nama Anggota 2]` | `[Isi NIM]` | `[Isi Peran]` |
-| 3 | `[Isi Nama Anggota 3]` | `[Isi NIM]` | `[Isi Peran]` |
-| 4 | `[Isi Nama Anggota 4]` | `[Isi NIM]` | `[Isi Peran]` |
+**Kelas:** S1-IF-12-02
+
+| No | Nama | NIM | Kelas | Peran |
+| :-: | :--- | :---: | :---: | :--- |
+| 1 | Ryan Saputra | 103112400109 | S1-IF-12-02 | Pipeline, Eksperimen Model, dan Dokumentasi |
+| 2 | Muhamad Naufal | 103112400126 | S1-IF-12-02 | Anggota Kelompok |
+| 3 | Dwi Rahayu Putra | 103112400094 | S1-IF-12-02 | Anggota Kelompok |
+| 4 | Rafael Aditya Nugroho | 103112400110 | S1-IF-12-02 | Anggota Kelompok |
 
 ## Deskripsi Dataset
 
@@ -119,26 +121,37 @@ Seluruh eksperimen pemilihan model dilakukan menggunakan **5-Fold Stratified Cro
 
 | Model | Train Accuracy | CV Accuracy | Overfit Gap | CV F1-Score | CV ROC-AUC | Depth | Leaves |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Logistic Regression (Benchmark Linear) | 0.8752 | 0.8751 | 0.0000 | 0.8530 | 0.9267 | - | - |
+| Logistic Regression (Benchmark Linear) | 0.8752 | 0.8751 | 0.0000 | 0.8530 | 0.9267 | N/A | N/A |
 | Decision Tree Gini (Full) | 1.0000 | 0.9450 | 0.0550 | 0.9367 | 0.9443 | 38 | 3941 |
 | Decision Tree Entropy (Full) | 1.0000 | 0.9470 | 0.0530 | 0.9389 | 0.9462 | 38 | 3594 |
 | DT Terbaik Pre-Pruning (`gini`, `max_depth=14`, `min_samples_split=20`, `min_samples_leaf=5`) | 0.9641 | 0.9528 | 0.0112 | 0.9446 | 0.9852 | 14 | 770 |
 | **DT Terbaik Post-Pruning CCP (`entropy`, `ccp_alpha=8e-5`)** | **0.9657** | **0.9589** | **0.0068** | **0.9517** | **0.9906** | **23** | **367** |
 
+*Catatan: `N/A` pada kolom `Depth` dan `Leaves` untuk Logistic Regression karena model linear tidak membentuk struktur pohon.*
+
 ### 2. Evaluasi Akhir pada Holdout Test Set (`test.csv`)
 
 Model final yang dikunci dari validasi silang adalah **Decision Tree Final (`criterion="entropy"`, `ccp_alpha=8e-5`)** dengan struktur **Depth = 23**, **Leaves = 367**, dan **Total Nodes = 733**.
 
-| Metrik Evaluasi | Nilai | Keterangan Confusion Matrix (25.976 Sampel Uji) | Jumlah (%) |
-| :--- | :---: | :--- | :---: |
-| Train Accuracy | 0.9643 | True Negative (Aktual `0`, Prediksi `0`) | 14.262 (54,90%) |
-| CV Accuracy (5-Fold) | 0.9589 | False Positive (Aktual `0`, Prediksi `1`) | 311 (1,20%) |
-| **Test Accuracy** | **0.9588** | False Negative (Aktual `1`, Prediksi `0`) | 759 (2,92%) |
-| Train-Test Gap | 0.0055 | True Positive (Aktual `1`, Prediksi `1`) | 10.644 (40,98%) |
-| Test Precision | 0.9716 | | |
-| Test Recall | 0.9334 | | |
-| Test F1-Score | 0.9521 | | |
-| Test ROC-AUC | 0.9922 | | |
+| Metrik Evaluasi | Nilai |
+| :--- | :---: |
+| Train Accuracy | 0.9643 |
+| CV Accuracy (5-Fold) | 0.9589 |
+| **Test Accuracy** | **0.9588** |
+| Train-Test Gap | 0.0055 |
+| Test Precision | 0.9716 |
+| Test Recall | 0.9334 |
+| Test F1-Score | 0.9521 |
+| Test ROC-AUC | 0.9922 |
+
+**Rincian Confusion Matrix (25.976 Sampel Uji):**
+
+| Kategori | Keterangan | Jumlah | Persentase |
+| :--- | :--- | :---: | :---: |
+| True Negative (TN) | Aktual `0` (`neutral or dissatisfied`), Prediksi `0` | 14.262 | 54,90% |
+| False Positive (FP) | Aktual `0` (`neutral or dissatisfied`), Prediksi `1` | 311 | 1,20% |
+| False Negative (FN) | Aktual `1` (`satisfied`), Prediksi `0` | 759 | 2,92% |
+| True Positive (TP) | Aktual `1` (`satisfied`), Prediksi `1` | 10.644 | 40,98% |
 
 ### Kesimpulan Utama
 
