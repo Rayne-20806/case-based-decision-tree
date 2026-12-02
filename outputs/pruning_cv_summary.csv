@@ -1,0 +1,5 @@
+Model,Train_Acc,CV_Acc_Mean,CV_Acc_Std,Overfit_Gap,CV_Precision,CV_Recall,CV_F1,CV_ROC_AUC,Depth,Leaves
+Decision Tree Gini (Full),1.0,0.945,0.0015,0.055,0.9338,0.9396,0.9367,0.9443,38,3941
+Decision Tree Entropy (Full),1.0,0.947,0.0018,0.053,0.9381,0.9398,0.9389,0.9462,38,3594
+DT Terbaik Pre-Pruning,0.9641,0.9528,0.002,0.0112,0.9626,0.9272,0.9446,0.9852,14,770
+DT Terbaik Post-Pruning (CCP),0.9657,0.9589,0.0017,0.0068,0.9697,0.9344,0.9517,0.9906,23,367

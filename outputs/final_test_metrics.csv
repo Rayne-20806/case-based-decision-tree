@@ -1,0 +1,2 @@
+Model,Train_Accuracy,CV_Accuracy,Test_Accuracy,Train_Test_Gap,Test_Precision,Test_Recall,Test_F1,Test_ROC_AUC,Depth,Leaves,Total_Nodes
+Decision Tree Final (Entropy + CCP 8e-5),0.9643,0.9589,0.9588,0.0055,0.9716,0.9334,0.9521,0.9922,23,367,733
